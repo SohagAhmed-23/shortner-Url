@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+        
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px 12px;
+            text-align: left;
+            word-break: break-word;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        input[type="text"] {
+            padding: 5px;
+            width: 300px;
+            border: #333 1px solid;
+        }
+        button {
+            margin-left: 10px;
+            padding: 5px 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .success {
+            margin: 15px 0;
+            padding: 10px;
+            background: #e6ffe6;
+            border: 1px solid #4CAF50;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1>Welcome to the Home Page</h1>
+    <h2>Here are the URLs:</h2>
+
+    <% if (typeof shortUrl !== 'undefined') { %>
+        <div class="success">
+            ✅ Your shortened URL added: 
+            <a href="<%= shortUrl %>" target="_blank"><%= shortUrl %></a>
+        </div>
+    <% } %>
+
+    <form action="/url" method="POST">
+        <input type="text" name="url" placeholder="Enter URL to shorten" required>
+        <button type="submit">Shorten URL</button>
+          <button onclick="window.location.href='/user/logout'">Logout</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Original URL</th>
+                <th>Short URL</th>
+                <th>Clicks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% urls.forEach(function(url) { %>
+                <tr>
+                    <td><a href="<%= url.redirectUrl %>" target="_blank"><%= url.redirectUrl %></a></td>
+                    <td>
+                        <a href="http://localhost:3000/visit/<%= url.shortId %>" target="_blank">
+                            http://localhost:3000/visit/<%= url.shortId %>
+                        </a>
+                    </td>
+                    <td><%= url.visitHistory.length %></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+
+  
+
+</body>
+</html>

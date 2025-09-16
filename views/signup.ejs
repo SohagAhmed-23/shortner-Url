@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    input[type="text"], input[type="email"], input[type="password"] {
+        padding: 5px;
+        width: 300px;
+        border: #333 1px solid;
+        margin: 5px 0;
+    }
+    button {
+        margin-top: 10px;
+        padding: 5px 10px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #45a049;
+    }
+    form {
+        display: flex;
+        flex-direction: column;
+        width: 320px;
+    }
+    
+
+</style>
+<body>
+    
+    <h1>Singup Page</h1>
+    <form action="/user" method="POST">
+        <input type="text" name="name" placeholder="Enter your name" required />
+        <input type="email" name="email" placeholder="Enter your email" required />
+        <input type="password" name="password" placeholder="Enter your password" required />
+        <button type="submit">Singup</button>
+    </form>
+</body>
+</html>
